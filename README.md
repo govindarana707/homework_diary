@@ -265,6 +265,166 @@ Edit `assets/css/style.css` and modify CSS variables:
 - Check database has demo users
 - Verify session is starting correctly
 
+## 🤝 How to Contribute
+
+We welcome contributions to improve the Homework Diary System! Here's how you can help:
+
+### 🎯 Contribution Guidelines
+
+#### 🐛 Reporting Issues
+1. **Bug Reports**: Use the GitHub Issues tab
+2. **Provide Details**: Include steps to reproduce, expected vs actual behavior
+3. **Environment Info**: PHP version, MySQL version, browser details
+4. **Screenshots**: Add screenshots if the issue is UI-related
+
+#### 💡 Feature Requests
+1. **Search First**: Check if the feature already exists or is requested
+2. **Detailed Description**: Explain the feature and its benefits
+3. **Use Cases**: Provide scenarios where this feature would be useful
+4. **Implementation Ideas**: Suggest possible approaches if you have technical knowledge
+
+#### 🔧 Development Setup
+
+1. **Fork the Repository**
+   ```bash
+   git clone https://github.com/YOUR_USERNAME/homework_diary.git
+   cd homework_diary
+   ```
+
+2. **Create a Feature Branch**
+   ```bash
+   git checkout -b feature/your-feature-name
+   ```
+
+3. **Set Up Local Environment**
+   - Follow the installation steps in the README
+   - Create a test database (don't use production data)
+   - Configure local settings
+
+4. **Make Your Changes**
+   - Follow existing code style and patterns
+   - Add comments for complex logic
+   - Test thoroughly
+
+5. **Commit Changes**
+   ```bash
+   git add .
+   git commit -m "feat: add your feature description"
+   ```
+
+6. **Push and Create Pull Request**
+   ```bash
+   git push origin feature/your-feature-name
+   ```
+
+### 📋 Development Standards
+
+#### 🏗️ Code Style
+- **PHP**: Follow PSR-12 coding standards
+- **CSS**: Use BEM methodology for class names
+- **JavaScript**: Use ES6+ features consistently
+- **Indentation**: 4 spaces (no tabs)
+- **Comments**: Add meaningful comments for complex logic
+
+#### 🔒 Security Considerations
+- Always sanitize user inputs
+- Use prepared statements for database queries
+- Validate file uploads properly
+- Implement proper error handling
+- Never commit sensitive data (passwords, API keys)
+
+#### 🧪 Testing
+- Test all user roles (Admin, Teacher, Student, Parent)
+- Verify file upload functionality
+- Check responsive design on different screen sizes
+- Test with different browsers
+- Validate database operations
+
+### 🎨 UI/UX Contributions
+
+#### Design Guidelines
+- Maintain consistency with existing design system
+- Use the established color palette
+- Ensure responsive behavior
+- Follow accessibility best practices
+- Test on mobile devices
+
+#### Adding New Pages
+1. Use existing templates (`includes/header.php`, `includes/footer.php`)
+2. Follow the established layout structure
+3. Include proper navigation breadcrumbs
+4. Add appropriate error handling
+5. Maintain the color theme for the user role
+
+### 📊 Database Contributions
+
+#### Schema Changes
+1. **Backup First**: Always backup before schema changes
+2. **Migration Files**: Create SQL migration files for changes
+3. **Update Documentation**: Modify the database schema section
+4. **Test Data**: Provide test data if needed
+5. **Backward Compatibility**: Consider existing installations
+
+#### Adding New Tables
+- Use consistent naming conventions (snake_case)
+- Include `created_at` and `updated_at` timestamps
+- Add proper indexes for performance
+- Define foreign key relationships
+- Include appropriate constraints
+
+### 🚀 Feature Areas for Enhancement
+
+#### High Priority
+- **Real-time Notifications**: WebSocket implementation
+- **Mobile App**: React Native or Flutter companion app
+- **Advanced Analytics**: Student performance insights
+- **Email Notifications**: Automated homework reminders
+
+#### Medium Priority
+- **Bulk Operations**: Mass homework creation/grading
+- **Calendar Integration**: Google Calendar sync
+- **File Versioning**: Track homework submission versions
+- **Discussion Forums**: Class-specific discussion boards
+
+#### Low Priority
+- **Themes**: Multiple UI themes selection
+- **Language Support**: Multi-language interface
+- **API Endpoints**: RESTful API for third-party integration
+- **Reports**: Advanced reporting and export features
+
+### 📝 Documentation Contributions
+
+#### Types of Documentation
+- **Code Comments**: Inline documentation for complex functions
+- **User Guides**: Step-by-step instructions for features
+- **API Documentation**: If implementing APIs
+- **Installation Guides**: Platform-specific setup instructions
+
+#### Documentation Standards
+- Use clear, concise language
+- Include code examples
+- Add screenshots for UI-related documentation
+- Keep documentation up-to-date with code changes
+
+### 🏆 Recognition
+
+Contributors will be recognized in:
+- **Contributors Section**: Added to README.md
+- **Release Notes**: Mentioned in version updates
+- **Special Thanks**: Acknowledged in project documentation
+
+### 📞 Getting Help
+
+If you need help contributing:
+1. **Check Existing Issues**: Look for similar problems
+2. **Ask Questions**: Use GitHub Discussions
+3. **Review Code**: Study existing code patterns
+4. **Start Small**: Begin with documentation or minor bug fixes
+
+---
+
+**Thank you for contributing to the Homework Diary System!** 🎉
+
 ## 📞 Support
 
 For issues or questions:
@@ -272,6 +432,7 @@ For issues or questions:
 2. Review the code comments
 3. Verify database structure
 4. Check PHP error logs
+5. Create an issue on GitHub for community support
 
 ## 📄 License
 

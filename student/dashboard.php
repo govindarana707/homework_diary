@@ -16,31 +16,56 @@ $student_info = fetch_single("
     WHERE s.student_id = $student_id
 ");
 
-$class_id = $student_info['class_id'];
+// Handle case where student info is not found
+if (!$student_info) {
+    // Try to get student info from user_id
+    $user_id = get_user_id();
+    $student_info = fetch_single("
+        SELECT s.*, c.class_name, c.section
+        FROM students s
+        JOIN classes c ON s.class_id = c.class_id
+        WHERE s.user_id = $user_id
+    ");
+}
 
-// Get statistics
-$stats = [
-    'total_homework' => fetch_single("SELECT COUNT(*) as count FROM homework WHERE class_id = $class_id AND status = 'active'")['count'],
-    'submitted' => fetch_single("SELECT COUNT(*) as count FROM submissions WHERE student_id = $student_id AND status IN ('submitted', 'reviewed')")['count'],
-    'pending' => fetch_single("
-        SELECT COUNT(*) as count FROM homework h
-        LEFT JOIN submissions s ON h.homework_id = s.homework_id AND s.student_id = $student_id
-        WHERE h.class_id = $class_id AND h.status = 'active' AND s.submission_id IS NULL
-    ")['count'],
-    'reviewed' => fetch_single("SELECT COUNT(*) as count FROM submissions WHERE student_id = $student_id AND status = 'reviewed'")['count'],
-];
+$class_id = $student_info ? $student_info['class_id'] : 0;
+
+// Get statistics (only if we have class_id)
+if ($class_id > 0) {
+    $stats = [
+        'total_homework' => fetch_single("SELECT COUNT(*) as count FROM homework WHERE class_id = $class_id AND status = 'active'")['count'],
+        'submitted' => fetch_single("SELECT COUNT(*) as count FROM submissions WHERE student_id = $student_id AND status IN ('submitted', 'reviewed')")['count'],
+        'pending' => fetch_single("
+            SELECT COUNT(*) as count FROM homework h
+            LEFT JOIN submissions s ON h.homework_id = s.homework_id AND s.student_id = $student_id
+            WHERE h.class_id = $class_id AND h.status = 'active' AND s.submission_id IS NULL
+        ")['count'],
+        'reviewed' => fetch_single("SELECT COUNT(*) as count FROM submissions WHERE student_id = $student_id AND status = 'reviewed'")['count'],
+    ];
+} else {
+    $stats = [
+        'total_homework' => 0,
+        'submitted' => 0,
+        'pending' => 0,
+        'reviewed' => 0,
+    ];
+}
 
 // Get recent homework
-$recent_homework = fetch_all("
-    SELECT h.*, s.subject_name,
-           sub.submission_id, sub.status as submission_status, sub.submitted_at, sub.grade, sub.remarks
-    FROM homework h
-    JOIN subjects s ON h.subject_id = s.subject_id
-    LEFT JOIN submissions sub ON h.homework_id = sub.homework_id AND sub.student_id = $student_id
-    WHERE h.class_id = $class_id AND h.status = 'active'
-    ORDER BY h.due_date ASC
-    LIMIT 10
-");
+$recent_homework = [];
+if ($class_id > 0) {
+    $recent_homework = fetch_all("
+        SELECT h.*, s.subject_name,
+               sub.submission_id, sub.status as submission_status, sub.submitted_at, sub.grade, sub.remarks
+        FROM homework h
+        JOIN subjects s ON h.subject_id = s.subject_id
+        LEFT JOIN submissions sub ON h.homework_id = sub.homework_id AND sub.student_id = $student_id
+        WHERE h.class_id = $class_id AND h.status = 'active'
+        ORDER BY h.due_date ASC
+        LIMIT 10
+    ");
+}
+
 ?>
 
 <div class="dashboard-wrapper">
@@ -102,8 +127,13 @@ $recent_homework = fetch_all("
                             <?php echo htmlspecialchars($user['name']); ?>
                         </h4>
                         <p>
-                            <?php echo htmlspecialchars($student_info['class_name']); ?> - Roll:
-                            <?php echo htmlspecialchars($student_info['roll_number']); ?>
+                            <?php 
+                            if ($student_info) {
+                                echo htmlspecialchars($student_info['class_name'] . ' ' . ($student_info['section'] ?? '')) . ' - Roll: ' . htmlspecialchars($student_info['roll_number'] ?? 'N/A');
+                            } else {
+                                echo 'Student information not found';
+                            }
+                            ?>
                         </p>
                     </div>
                 </div>

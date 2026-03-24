@@ -8,7 +8,7 @@
 define('DB_HOST', 'localhost:3307');
 define('DB_USER', 'root');
 define('DB_PASS', '');
-define('DB_NAME', 'homework_diary');
+define('DB_NAME', 'homework_new');
 
 // Create connection
 $conn = new mysqli(DB_HOST, DB_USER, DB_PASS, DB_NAME);

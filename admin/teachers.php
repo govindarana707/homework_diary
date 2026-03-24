@@ -263,7 +263,7 @@ $user = get_user_data();
         </div>
 
         <!-- Content Area -->
-        <div class="content-area">
+        <div class="content-area" style="padding: 1.5rem;">
             <?php if (isset($success)): ?>
                 <div class="alert alert-success">
                     <i class="fas fa-check-circle"></i>
@@ -278,8 +278,8 @@ $user = get_user_data();
                 </div>
             <?php endif; ?>
 
-            <div class="card">
-                <div class="card-header">
+            <div class="card" style="margin-bottom: 1.5rem;">
+                <div class="card-header" style="padding: 1.25rem 1.5rem;">
                     <h3 class="card-title">
                         <i class="fas fa-chalkboard-teacher"></i>
                         All Teachers
@@ -289,25 +289,25 @@ $user = get_user_data();
                         Add Teacher
                     </button>
                 </div>
-                <div class="card-body">
-                    <div style="margin-bottom: 1rem;">
+                <div class="card-body" style="padding: 1.5rem;">
+                    <div style="margin-bottom: 1.5rem;">
                         <input type="text" id="tableSearch" class="form-control" placeholder="Search teachers..."
                             style="max-width: 300px;">
                     </div>
 
-                    <div class="table-responsive">
-                        <table>
+                    <div class="table-responsive" style="margin: 0; padding: 0; overflow-x: auto;">
+                        <table style="width: 100%; table-layout: auto; min-width: 900px;">
                             <thead>
                                 <tr>
-                                    <th>ID</th>
-                                    <th>Name</th>
-                                    <th>Email</th>
-                                    <th>Phone</th>
-                                    <th>Qualification</th>
-                                    <th>Specialization</th>
-                                    <th>Class Assignments</th>
-                                    <th>Status</th>
-                                    <th>Actions</th>
+                                    <th style="white-space: nowrap;">ID</th>
+                                    <th style="white-space: nowrap;">Name</th>
+                                    <th style="white-space: nowrap;">Email</th>
+                                    <th style="white-space: nowrap;">Phone</th>
+                                    <th style="white-space: nowrap;">Qualification</th>
+                                    <th style="white-space: nowrap;">Specialization</th>
+                                    <th style="white-space: nowrap;">Assignments</th>
+                                    <th style="white-space: nowrap;">Status</th>
+                                    <th style="white-space: nowrap; min-width: 120px;">Actions</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -317,7 +317,7 @@ $user = get_user_data();
                                     </tr>
                                 <?php else: ?>
                                     <?php foreach ($teachers as $teacher): ?>
-                                        <tr>
+                                        <tr style="transform: none;">
                                             <td>
                                                 <?php echo $teacher['teacher_id']; ?>
                                             </td>
@@ -345,7 +345,7 @@ $user = get_user_data();
                                                 </span>
                                             </td>
                                             <td>
-                                                <div class="action-buttons">
+                                                <div class="action-buttons" style="display: flex; gap: 0.25rem; flex-wrap: nowrap;">
                                                     <button onclick="editTeacher(<?php echo $teacher['teacher_id']; ?>)" 
                                                             class="btn btn-sm btn-primary" title="Edit Teacher">
                                                         <i class="fas fa-edit"></i>

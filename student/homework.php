@@ -174,6 +174,22 @@ if (isset($_GET['submit'])) {
         WHERE h.homework_id = $homework_id AND h.class_id = $class_id
     ");
 }
+// Handle AJAX requests BEFORE any HTML output
+if (isset($_GET['ajax'])) {
+    header('Content-Type: application/json');
+    if (isset($_GET['view']) && $view_homework) {
+        echo json_encode($view_homework);
+        exit;
+    }
+    
+    if (isset($_GET['submit']) && $submit_homework) {
+        echo json_encode($submit_homework);
+        exit;
+    }
+    // Return empty if no data found
+    echo json_encode(['error' => 'No data found']);
+    exit;
+}
 ?>
 
 <div class="dashboard-wrapper">
@@ -880,22 +896,5 @@ document.querySelector('.sidebar-toggle').addEventListener('click', function() {
     document.querySelector('.sidebar').classList.toggle('collapsed');
 });
 </script>
-
-<?php
-// Handle AJAX requests
-if (isset($_GET['ajax'])) {
-    if (isset($_GET['view']) && $view_homework) {
-        header('Content-Type: application/json');
-        echo json_encode($view_homework);
-        exit;
-    }
-    
-    if (isset($_GET['submit']) && $submit_homework) {
-        header('Content-Type: application/json');
-        echo json_encode($submit_homework);
-        exit;
-    }
-}
-?>
 
 <?php include '../includes/footer.php'; ?>

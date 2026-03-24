@@ -132,7 +132,7 @@ $classes = fetch_all("
     LEFT JOIN teacher_classes tc ON c.class_id = tc.class_id
     $where_sql
     GROUP BY c.class_id
-    ORDER BY c.class_name ASC, c.section ASC
+    ORDER BY c.class_id DESC
     LIMIT $per_page OFFSET $offset
 ");
 
@@ -144,7 +144,7 @@ $stats = [
     'total' => fetch_single("SELECT COUNT(*) as count FROM classes")['count'],
     'total_students' => fetch_single("SELECT COUNT(*) as count FROM students")['count'],
     'total_subjects' => fetch_single("SELECT COUNT(*) as count FROM subjects")['count'],
-    'current_year' => fetch_single("SELECT academic_year FROM classes ORDER BY created_at DESC LIMIT 1")['academic_year'] ?? 'N/A',
+    'current_year' => fetch_single("SELECT academic_year FROM classes ORDER BY class_id DESC LIMIT 1")['academic_year'] ?? date('Y') . '-' . (date('Y') + 1),
 ];
 
 $user = get_user_data();
@@ -784,7 +784,7 @@ $user = get_user_data();
                                         </div>
                                         <div class="meta-item">
                                             <i class="fas fa-clock"></i>
-                                            <span>Created <?php echo date('M d, Y', strtotime($class['created_at'])); ?></span>
+                                            <span>Created <?php echo date('M d, Y', strtotime($class['created_at'] ?? 'now')); ?></span>
                                         </div>
                                     </div>
                                 </div>
@@ -1071,7 +1071,7 @@ $user = get_user_data();
         document.getElementById('view_class_name').textContent = classData.class_name;
         document.getElementById('view_section').textContent = classData.section || 'N/A';
         document.getElementById('view_academic_year').textContent = classData.academic_year || 'N/A';
-        document.getElementById('view_created_at').textContent = new Date(classData.created_at).toLocaleDateString('en-US', {
+        document.getElementById('view_created_at').textContent = new Date(classData.created_at || new Date()).toLocaleDateString('en-US', {
             year: 'numeric',
             month: 'long',
             day: 'numeric'
@@ -1133,7 +1133,7 @@ $user = get_user_data();
             '<?php echo $class['student_count']; ?>',
             '<?php echo $class['subject_count']; ?>',
             '<?php echo $class['teacher_count']; ?>',
-            '<?php echo date('Y-m-d H:i:s', strtotime($class['created_at'])); ?>'
+            '<?php echo date('Y-m-d H:i:s', strtotime($class['created_at'] ?? 'now')); ?>'
         ]);
         <?php endforeach; ?>
 
